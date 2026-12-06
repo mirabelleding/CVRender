@@ -1,0 +1,122 @@
+{# Context: content (validated mapping), stylesheet (trusted CSS string).
+   The renderer registers an escaping, inline-only Markdown filter: inline. #}
+{% macro name(entry) -%}
+    {%- if entry.get('url') -%}
+        <a href="{{ entry.url }}">{{ entry.name }}</a>
+    {%- else -%}
+        {{ entry.name }}
+    {%- endif -%}
+{%- endmacro %}
+
+{% macro metadata(entry) %}
+    {% if entry.get('location') %}<span class="location">{{ entry.location }}</span>{% endif %}
+    {% if entry.get('date') %}<span class="date">{{ entry.date }}</span>{% endif %}
+{% endmacro %}
+
+{% macro bullets(items) %}
+    <ul class="bullets">
+        {% for item in items %}<li>{{ item | inline }}</li>{% endfor %}
+    </ul>
+{% endmacro %}
+
+{% macro timeline(items) %}
+    <ol class="timeline">
+        {% for item in items %}
+            <li>
+                <div class="entry-head">
+                    <span class="role">{{ item.subtitle | inline }}</span>
+                    <div class="entry-meta">{{ metadata(item) }}</div>
+                </div>
+            </li>
+        {% endfor %}
+    </ol>
+{% endmacro %}
+
+{% macro render_entry(entry, layout) %}
+    <div class="entry entry--{{ layout }}">
+        {% if layout == 'two_row' %}
+            <div class="entry-head">
+                <h3>{{ name(entry) }}</h3>
+                {% if entry.get('location') %}<span class="location">{{ entry.location }}</span>{% endif %}
+            </div>
+            {% if entry.get('subtitle') or entry.get('date') %}
+                <div class="entry-head">
+                    <span class="role">{{ (entry.get('subtitle') or '') | inline }}</span>
+                    {% if entry.get('date') %}<span class="date">{{ entry.date }}</span>{% endif %}
+                </div>
+            {% endif %}
+        {% elif layout == 'inline' %}
+            <div class="entry-head">
+                <h3>{{ name(entry) }}{% if entry.get('subtitle') %} <span class="entry-subtitle">| {{ entry.subtitle | inline }}</span>{% endif %}</h3>
+                <div class="entry-meta">{{ metadata(entry) }}</div>
+            </div>
+        {% elif layout == 'stacked' %}
+            <div class="entry-head">
+                <h3>{{ name(entry) }}</h3>
+                <div class="entry-meta">{{ metadata(entry) }}</div>
+            </div>
+            {% if entry.get('subtitle') %}<div class="entry-subtitle">{{ entry.subtitle | inline }}</div>{% endif %}
+        {% endif %}
+        {% if entry.get('timeline') %}{{ timeline(entry.timeline) }}{% endif %}
+        {% if entry.get('description') %}<p>{{ entry.description | inline }}</p>{% endif %}
+        {% for detail in entry.get('details') or [] %}
+            <div class="detail">· {{ detail | inline }}</div>
+        {% endfor %}
+        {% if entry.get('highlights') %}{{ bullets(entry.highlights) }}{% endif %}
+    </div>
+{% endmacro %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ content.profile.name }} | CV</title>
+    <style>{{ stylesheet | safe }}</style>
+</head>
+<body>
+    <main>
+        {% for page in content.pages %}
+            <article class="page">
+                <div class="page-content">
+                    {% if loop.first %}
+                        {% set profile = content.profile %}
+                        <header>
+                            <h1>{{ profile.name }}</h1>
+                            {% if profile.get('subtitle') %}<p class="subtitle">{{ profile.subtitle | inline }}</p>{% endif %}
+                            {% if profile.get('location') or profile.get('email') or profile.get('phone') or profile.get('links') %}
+                                <div class="contact">
+                                    {% if profile.get('location') %}<span>{{ profile.location }}</span>{% endif %}
+                                    {% if profile.get('email') %}<span><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></span>{% endif %}
+                                    {% if profile.get('phone') %}<span><a href="tel:{{ profile.phone | replace(' ', '') }}">{{ profile.phone }}</a></span>{% endif %}
+                                    {% for label, url in (profile.get('links') or {}).items() %}
+                                        <a href="{{ url }}">{{ label }}</a>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </header>
+                    {% endif %}
+                    {% for section in page.sections %}
+                        <section class="section--{{ section.type }}">
+                            <h2>{{ section.title }}</h2>
+                            {% if section.type == 'paragraph' %}
+                                <p>{{ section.content | inline }}</p>
+                            {% elif section.type == 'categorized' %}
+                                {% for category, items in section['items'].items() %}
+                                    <p><strong>{{ category }}:</strong> {% for item in items %}{{ item | inline }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+                                {% endfor %}
+                            {% elif section.type == 'entries' %}
+                                {% for entry in section['items'] %}
+                                    {{ render_entry(entry, section.get('layout') or 'stacked') }}
+                                {% endfor %}
+                            {% elif section.type == 'bullets' %}
+                                {{ bullets(section['items']) }}
+                            {% endif %}
+                        </section>
+                    {% endfor %}
+                </div>
+            </article>
+        {% endfor %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+:root {
+    color-scheme: light;
+    --ink: #252525;
+    --muted: #666666;
+    --accent: #252525;
+    --accent-secondary: #404040;
+    --accent-soft: #eeeeee;
+    --rule: #d4d4d4;
+    --paper: #ffffff;
+    --name: #252525;
+    --canvas: #eeeeee;
+    --shadow: #00000012;
+    --timeline-rule: #aaaaaa;
+}

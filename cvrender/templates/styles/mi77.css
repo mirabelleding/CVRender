@@ -1,0 +1,29 @@
+/* Original MI77 print palette, with the existing dark screen preview. */
+:root {
+    --ink: #29272e;
+    --muted: #706a76;
+    --accent: #665477;
+    --accent-secondary: #82758e;
+    --accent-soft: #f0ecf3;
+    --rule: #ddd7e2;
+    --paper: #ffffff;
+    --name: #232044;
+    --timeline-rule: #a8a0ce;
+}
+
+@media screen {
+    :root {
+        color-scheme: dark;
+        --ink: #d8d8df;
+        --muted: #a4a4b1;
+        --accent: #b5a6e5;
+        --accent-secondary: #b8b0cc;
+        --accent-soft: #38334b;
+        --rule: #41404a;
+        --paper: #1a1a1a;
+        --name: var(--ink);
+        --canvas: #121212;
+        --shadow: #00000033;
+        --timeline-rule: var(--rule);
+    }
+}

@@ -81,3 +81,40 @@ def test_cli_invalid_yaml(tmp_path, monkeypatch, capsys):
 
     assert exc.value.code == 2
     assert capsys.readouterr().err
+
+@pytest.mark.parametrize("filename", [None, "resume.yml"])
+@pytest.mark.parametrize("exists", [False, True])
+def test_cli_init(filename, exists, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+
+    output = tmp_path / (filename or "profile.yml")
+
+    if exists:
+        output.write_text("existing content", encoding="utf-8")
+
+    argv = ["cvrender", "init"]
+
+    if filename is not None:
+        argv.append(filename)
+
+    monkeypatch.setattr(sys, "argv", argv)
+
+    main()
+
+    assert output.exists()
+    assert Renderer(output)(tmp_path / "resume.html").exists()
+
+
+def test_cli_init_invalid_path(tmp_path, monkeypatch):
+    output = tmp_path / "nonexistent" / "profile.yml"
+
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["cvrender", "init", str(output)],
+    )
+
+    with pytest.raises(SystemExit) as exc:
+        main()
+
+    assert exc.value.code == 2

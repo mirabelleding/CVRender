@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cvrender"
+name = "CVRender"
 version = "0.1.0"
 description = "A configurable CV renderer with YAML-based composition, flexible layouts, interchangeable themes, custom CSS and HTML/PDF output."
 
@@ -73,6 +73,7 @@ include = ["cvrender*"]
 
 [tool.setuptools.package-data]
 cvrender = [
+    "templates/*.yml",
     "templates/*.j2",
     "templates/styles/*.css",
 ]

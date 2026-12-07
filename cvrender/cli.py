@@ -1,4 +1,6 @@
 import argparse
+import sys
+from importlib.resources import files
 from pathlib import Path
 
 from playwright.sync_api import Error as PlaywrightError
@@ -8,8 +10,39 @@ from ruamel.yaml.error import YAMLError
 from .renderer import Renderer
 
 
+def _init(argv: list[str]) -> None:
+    parser = argparse.ArgumentParser(prog="cvrender init")
+
+    parser.add_argument(
+        "output",
+        type=Path,
+        nargs="?",
+        default=Path("profile.yml"),
+    )
+
+    args = parser.parse_args(argv)
+
+    try:
+        template = files("cvrender").joinpath("templates", "profile.yml")
+        args.output.write_bytes(template.read_bytes())
+
+    except OSError as exc:
+        parser.exit(2, f"CVRender: {exc}\n")
+
+    print(f"Created {args.output}")
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="cvrender")
+    argv = sys.argv[1:]
+
+    if argv[:1] == ["init"]:
+        _init(argv[1:])
+        return
+
+    parser = argparse.ArgumentParser(
+        prog="cvrender",
+        epilog="Use 'cvrender init --help' to generate a starter YAML specification.",
+    )
 
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path, nargs="?")
@@ -29,7 +62,7 @@ def main() -> None:
         help="Minimum permitted PDF content scale in percent",
     )
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     try:
         Renderer(args.source).render(
@@ -38,6 +71,7 @@ def main() -> None:
             css=args.css,
             min_scale=args.min_scale,
         )
+
     except (
         YAMLError, ValidationError, ValueError,
         OSError, PlaywrightError

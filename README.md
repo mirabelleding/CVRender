@@ -25,7 +25,7 @@ pip install CVRender
 pip install git+https://github.com/mirabelleding/CVRender.git
 ```
 
-Install Chromium for PDF rendering:
+**Install Chromium for PDF rendering:**
 
 ```bash
 playwright install chromium
@@ -33,6 +33,13 @@ playwright install chromium
 
 ## CLI Reference
 
+### Initialization
+```bash
+cvrender init               # generate a starter profile.yml template
+cvrender init resume.yml    # specify output destination
+```
+
+### Rendering
 ```bash
 cvrender profile.yml                            # PDF output by default
 cvrender profile.yml resume.pdf                 # explicit output destination
@@ -43,8 +50,6 @@ cvrender profile.yml --theme blue \
     --css custom.css                            # layer Custom CSS over built-in theme
 cvrender profile.yml --min-scale 80             # minimum page scaling (%) for PDF output; default: 90
 ```
-
-
 
 ## Examples
 

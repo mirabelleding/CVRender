@@ -1,0 +1,54 @@
+profile:
+  name: Your Name
+  location: City, Country
+  email: name@example.com
+  phone: "+1 000 000 0000"
+  links:
+    LinkedIn: https://www.linkedin.com/
+    GitHub: https://github.com/
+
+pages:
+  - sections:
+      - title: Profile Summary
+        type: paragraph
+        content: >
+          A brief introduction highlighting your professional
+          background, expertise and interests.
+
+      - title: Technical Skills
+        type: categorized
+        items:
+          Languages:
+            - Language 1
+            - Language 2
+          Frameworks & Libraries:
+            - Framework 1
+            - Library 1
+          Tools & Platforms:
+            - Tool 1
+            - Platform 1
+
+      - title: Experience
+        type: entries
+        layout: two_row
+        items:
+          - name: Company Name
+            subtitle: Position
+            date: 2026 – Present
+            location: City, Country
+            highlights:
+              - Describe your responsibilities and accomplishments.
+
+      - title: Education
+        type: entries
+        items:
+          - name: University Name
+            subtitle: Degree
+            date: 2024
+
+      - title: Additional Information
+        type: bullets
+        items:
+          - Item 1
+          - Item 2
+          - Item 3

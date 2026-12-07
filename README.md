@@ -1,5 +1,13 @@
 # CVRender
 
+[![PyPI](https://img.shields.io/pypi/v/CVRender?style=flat-square&label=PyPI)](https://pypi.org/project/CVRender/)
+&nbsp;
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue?style=flat-square)](https://pypi.org/project/CVRender/)
+&nbsp;
+[![License](https://img.shields.io/github/license/mirabelleding/CVRender?style=flat-square&label=License)](LICENSE)
+</br>
+[![Tests](https://img.shields.io/github/actions/workflow/status/mirabelleding/CVRender/tests.yml?branch=main&style=flat-square&label=Tests)](https://github.com/mirabelleding/CVRender/actions/workflows/tests.yml)
+
 A declarative CV renderer for generating HTML and PDF documents from structured YAML specifications, with configurable layouts, interchangeable themes, inline Markdown and custom CSS styling.
 
 ## Installation

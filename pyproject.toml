@@ -73,6 +73,7 @@ include = ["cvrender*"]
 
 [tool.setuptools.package-data]
 cvrender = [
+    "templates/*.js",
     "templates/*.yml",
     "templates/*.j2",
     "templates/styles/*.css",

@@ -92,7 +92,7 @@ class Renderer:
     def available_themes() -> tuple[str, ...]:
         """Return the names of all available built-in themes."""
 
-        styles = files("cvrender").joinpath("templates", "styles")
+        styles = files(__package__).joinpath("templates", "styles")
 
         return tuple(sorted(
             file.name.removesuffix(".css")
@@ -140,7 +140,7 @@ class Renderer:
         markdown = MarkdownIt("zero").enable(["emphasis", "link"])
         env.filters["inline"] = lambda text: Markup(markdown.renderInline(text))
 
-        return env.get_template("resume.html.j2").render(
+        return env.get_template("template.html.j2").render(
             content=self.document.model_dump(mode="json"),
             stylesheet=self._compose_css(theme, css),
         )
@@ -151,33 +151,9 @@ class Renderer:
         Raises ValueError if any page overflows at the minimum scale.
         """
         scale = page.evaluate(
-            """minScale => {
-                const root = document.documentElement;
-                const pages = [...document.querySelectorAll('.page')];
-
-                const fits = sheet => {
-                    const style = getComputedStyle(sheet);
-                    const content = sheet.querySelector('.page-content');
-
-                    const available = parseFloat(style.minHeight)
-                        - parseFloat(style.paddingTop)
-                        - parseFloat(style.paddingBottom)
-                        - parseFloat(style.borderTopWidth)
-                        - parseFloat(style.borderBottomWidth);
-
-                    return content.getBoundingClientRect().height <= available - 1
-                        && content.scrollWidth <= content.clientWidth + 1;
-                };
-
-                for (let percent = 100; percent >= minScale; percent--) {
-                    root.style.setProperty('--content-scale', percent / 100);
-
-                    if (pages.every(fits))
-                        return percent / 100;
-                }
-
-                return null;
-            }""",
+            files(__package__)
+            .joinpath("templates", "fit_pages.js")
+            .read_text(encoding="utf-8"),
             min_scale,
         )
 

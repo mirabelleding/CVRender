@@ -27,7 +27,7 @@ def document_data() -> dict:
                         "title": "Technical Skills",
                         "type": "categorized",
                         "items": {
-                            "Languages": ["Python", "SQL"],
+                            "Languages": ["The languages"],
                         },
                     },
                     {
@@ -46,7 +46,7 @@ def document_data() -> dict:
                     {
                         "title": "Interests",
                         "type": "bullets",
-                        "items": ["Advanture"],
+                        "items": ["Some interests"],
                     },
                 ],
             },

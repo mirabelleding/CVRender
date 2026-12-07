@@ -27,7 +27,7 @@ def test_html_rendering(renderer, tmp_path):
     assert "MI77-LAB" in html
     assert "Technical Skills" in html
     assert "C-Inspiration-O" in html
-    assert "Advanture" in html
+    assert "Some interests" in html
     assert "<strong>bold</strong>" in html
     assert "<em>italic</em>" in html
 

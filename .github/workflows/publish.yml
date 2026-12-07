@@ -52,14 +52,14 @@ jobs:
           path: dist/
           if-no-files-found: error
 
-publish:
-  name: Publish to PyPI
-  needs: build
-  runs-on: ubuntu-latest
+  publish:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
 
-  environment:
-    name: pypi
-    url: https://pypi.org/project/CVRender/
+    environment:
+      name: pypi
+      url: https://pypi.org/project/CVRender/
 
     permissions:
       id-token: write

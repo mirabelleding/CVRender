@@ -39,29 +39,29 @@ cvrender profile.yml resume.pdf                 # explicit output destination
 cvrender profile.yml resume.html                # HTML output
 cvrender profile.yml --theme blue               # built-in theme
 cvrender profile.yml --css custom.css           # custom CSS
-cvrender profile.yml --theme blue --css custom.css
+cvrender profile.yml --theme blue \
+    --css custom.css                            # layer Custom CSS over built-in theme
 cvrender profile.yml --min-scale 80             # minimum page scaling (%) for PDF output; default: 90
 ```
 
-*Custom CSS can be layered on top of built-in themes.*
+
 
 ## Examples
 
-- [YAML Specification](examples/profile.yml)
-- [Custom CSS](examples/custom.css)
-- [PDF Previews](examples/previews/)
+- [YAML Specification](https://github.com/mirabelleding/CVRender/blob/main/examples/profile.yml)
+- [Custom CSS](https://github.com/mirabelleding/CVRender/blob/main/examples/custom.css)
+- [PDF Previews](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/)
 
-Available themes:
-[Default](examples/previews/default.pdf) ·
-[Slate](examples/previews/slate.pdf) ·
-[Blue](examples/previews/blue.pdf) ·
-[Teal](examples/previews/teal.pdf) ·
-[Green](examples/previews/green.pdf) ·
-[Burgundy](examples/previews/burgundy.pdf) ·
-[Orange](examples/previews/orange.pdf) ·
-[MI77](examples/previews/mi77.pdf)
-
-[Custom Theme Example](examples/previews/custom.pdf)
+**Available themes**:
+[Default](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/default.pdf) ·
+[Slate](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/slate.pdf) ·
+[Blue](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/blue.pdf) ·
+[Teal](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/teal.pdf) ·
+[Green](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/green.pdf) ·
+[Burgundy](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/burgundy.pdf) ·
+[Orange](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/orange.pdf) ·
+[MI77](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/mi77.pdf)
+[Custom CSS Example](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/custom.pdf)
 
 ## Advent
 

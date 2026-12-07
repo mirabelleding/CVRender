@@ -13,10 +13,22 @@ from .schema import Document
 
 
 class Renderer:
+    """Render YAML-based CV specifications into HTML or PDF documents.
+
+    Supports configurable section layouts, interchangeable themes,
+    custom CSS styling and automatic PDF content scaling.
+    """
 
     DEFAULT_MIN_SCALE = 90  # percent
 
     def __init__(self, source: str | Path):
+        """Load and validate a YAML document specification.
+
+        Parameters
+        ----------
+        source : str or Path
+            Path to the YAML specification.
+        """
         self.source = Path(source)
         self.document = Document.model_validate(
             YAML(typ="safe").load(self.source)
@@ -30,7 +42,33 @@ class Renderer:
         css: str | Path | None = None,
         min_scale: int = DEFAULT_MIN_SCALE,
     ) -> Path:
+        """Render the document to an HTML or PDF file.
 
+        Parameters
+        ----------
+        output : str or Path, optional
+            Output destination. The file extension determines the format.
+            Defaults to the source path with a .pdf extension.
+        theme : str, default "default"
+            Name of a built-in theme.
+        css : str or Path, optional
+            Path to a custom CSS stylesheet layered over the selected theme.
+        min_scale : int, default 90
+            Minimum permitted PDF content scale, expressed as a percentage
+            between 1 and 100.
+
+        Returns
+        -------
+        Path
+            Path to the generated document.
+
+        Raises
+        ------
+        ValueError
+            If the output format, theme or minimum scale is invalid,
+            the content cannot fit within the specified pages,
+            or the generated PDF page count differs from the specification.
+        """
         output = Path(output) if output is not None else self.source.with_suffix(".pdf")
 
         if output.suffix.lower() not in (".html", ".pdf"):
@@ -52,6 +90,8 @@ class Renderer:
 
     @staticmethod
     def available_themes() -> tuple[str, ...]:
+        """Return the names of all available built-in themes."""
+
         styles = files("cvrender").joinpath("templates", "styles")
 
         return tuple(sorted(
@@ -106,6 +146,10 @@ class Renderer:
         )
 
     def _fit_pages(self, page: Page, min_scale: int) -> None:
+        """Determine the largest shared content scale at which all pages fit.
+
+        Raises ValueError if any page overflows at the minimum scale.
+        """
         scale = page.evaluate(
             """minScale => {
                 const root = document.documentElement;

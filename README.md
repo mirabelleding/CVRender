@@ -65,7 +65,7 @@ cvrender profile.yml --min-scale 80             # minimum page scaling (%) for P
 [Green](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/green.pdf) ·
 [Burgundy](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/burgundy.pdf) ·
 [Orange](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/orange.pdf) ·
-[MI77](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/mi77.pdf)
+[MI77](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/mi77.pdf) ·
 [Custom CSS Example](https://github.com/mirabelleding/CVRender/blob/main/examples/previews/custom.pdf)
 
 ## Advent
@@ -73,7 +73,7 @@ cvrender profile.yml --min-scale 80             # minimum page scaling (%) for P
 > Used to maintain résumés in HTML for flexibility in formatting and
 > aesthetics, subsequently exporting them to PDF through a browser;
 > a natural progression towards eliminating repetitive tasks and
-> taking one more step away from frontend development.
+> one more step away from frontend development.
 
 ## License
 

@@ -5,10 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cvrender"
 version = "0.1.0"
-description = "A configuration-driven CV rendering engine for generating styled HTML and PDF documents from YAML."
+description = "A configurable CV renderer with YAML-based composition, flexible layouts, interchangeable themes, custom CSS and HTML/PDF output."
+
 readme = "README.md"
 requires-python = ">=3.11"
-
 license = "MIT"
 license-files = ["LICENSE"]
 
@@ -18,9 +18,28 @@ authors = [
 
 dependencies = [
     "jinja2>=3.1.6,<4",
+    "markdown-it-py>=4.3.0,<5.0.0",
     "playwright>=1.65.3,<2",
     "pydantic>=2.14.4,<3",
-    "pyyaml>=6.0.4,<7",
+    "pypdf>=7.3.0,<8.0.0",
+    "ruamel-yaml>=0.19.1,<0.20.0",
+]
+
+keywords = [
+    "cv",
+    "resume",
+    "yaml",
+    "html",
+    "pdf",
+    "document-rendering",
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Text Processing :: Markup",
+    "Topic :: Utilities",
 ]
 
 [project.scripts]
@@ -34,3 +53,9 @@ cvrender = [
     "templates/*.j2",
     "templates/styles/*.css",
 ]
+
+[project.urls]
+Repository = "https://github.com/mirabelleding/CVRender"
+
+[tool.uv]
+add-bounds = "major"

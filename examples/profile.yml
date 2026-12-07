@@ -1,0 +1,328 @@
+# YAML block scalar styles:
+#   >   Folded string, retain trailing newline
+#   >-  Folded string, strip trailing newline
+#   |   Literal string, preserve line breaks
+#   |-  Literal string, preserve line breaks and strip trailing newline
+
+profile:
+  name: MI77-LAB
+  location: CyberRealm, Any
+  email: admin@mi77.lab
+  phone: "+7 777 777 7777"
+  links:
+    LinkedIn: https://www.linkedin.com/
+    GitHub: https://github.com/mirabelleding
+
+pages:
+  # ==================== Page 1 ====================
+
+  - sections:
+      - title: Profile Summary
+        type: paragraph
+        content: >
+          A collection of projects encompassing software engineering,
+          applied mathematics and creative experimentation, with an
+          appreciation for elegant design, meaningful abstractions
+          and the realization of ideas.
+
+      - title: Technical Skills
+        type: categorized
+        items:
+          Languages:
+            - Python
+            - SQL
+            - Bash
+            - HTML
+            - CSS
+
+          Software Development:
+            - Software architecture
+            - API design
+            - Library development
+            - Workflow automation
+
+          Computational Methods:
+            - Statistical inference
+            - Stochastic modelling
+            - Numerical simulation
+            - Optimization
+
+          Artificial Intelligence:
+            - Machine learning
+            - Neural networks
+            - Generative models
+
+          Infrastructure:
+            - Database systems
+            - Containerization
+            - Cloud computing
+
+          Data Engineering:
+            - Relational data modelling
+            - Database abstraction
+            - Data transformation
+            - ETL pipelines
+
+      - title: Professional Experience
+        type: entries
+        layout: two_row
+        items:
+          - name: MI77-LAB
+            location: CyberRealm, Any
+            subtitle: C-Inspiration-O
+            date: Always – Present
+
+            highlights:
+              - >-
+                experiment with ideas, inspirations, occasionally magic, and maybe more...
+
+              - >-
+                Explore various programming paradigms, software architectures
+                and computational methods through the development of libraries,
+                applications and experimental projects.
+
+              - >-
+                Develop reusable abstractions and utilities arising from
+                practical needs, technical curiosities and spontaneous
+                moments of inspiration.
+
+              - >-
+                Investigate mathematical and statistical concepts through
+                computational experiments, numerical implementations and
+                interactive visualizations.
+
+              - >-
+                Experiment with emerging technologies, intelligent agents
+                and automation to explore alternative approaches to
+                repetitive tasks and everyday inconveniences.
+              - >-
+                Explore the aesthetic aspects of software development,
+                including typography, colour palettes, interface design
+                and the customization of development environments.
+
+              - >-
+                Maintain a collection of open-source projects available
+                on [GitHub](https://github.com/mirabelleding).
+
+          - name: Some Organization
+            location: Some City, State
+
+            timeline:
+              - subtitle: Some Role
+                date: Jan 2026 – Dec 2026
+
+              - subtitle: Other Role
+                date: Jan 2024 – Dec 2025
+
+              - subtitle: Maybe Another Role
+                date: Jan 2023 – Dec 2023
+
+            highlights:
+              - >-
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                sed do eiusmod tempor incididunt ut labore et dolore
+                magna aliqua. Ut enim ad minim veniam, quis nostrud
+                exercitation ullamco laboris nisi ut aliquip ex ea
+                commodo consequat.
+
+              - >-
+                Duis aute irure dolor in reprehenderit in voluptate velit
+                esse cillum dolore eu fugiat nulla pariatur. Excepteur
+                sint occaecat cupidatat non proident, sunt in culpa qui
+                officia deserunt mollit anim id est laborum.
+
+              - >-
+                Sed ut perspiciatis unde omnis iste natus error sit
+                voluptatem accusantium doloremque laudantium, totam rem
+                aperiam, eaque ipsa quae ab. *Hopefully not a boring job.*
+                illo inventore veritatis et quasi architecto beatae vitae
+                dicta sunt explicabo.
+
+              - >-
+                Nemo enim ipsam voluptatem quia voluptas sit aspernatur
+                aut odit aut fugit, sed quia consequuntur magni dolores
+                eos qui ratione voluptatem sequi nesciunt.
+
+              - >-
+                Neque porro quisquam est, qui dolorem ipsum quia dolor
+                sit amet, consectetur, adipisci velit, sed quia non
+                numquam eius modi tempora incidunt ut labore et dolore
+                magnam aliquam quaerat voluptatem.
+
+              - >-
+                At vero eos et accusamus et iusto odio dignissimos
+                ducimus qui blanditiis praesentium voluptatum deleniti
+                atque corrupti quos dolores et quas molestias excepturi
+                sint occaecati cupiditate non provident.
+
+              - >-
+                Nam libero tempore, cum soluta nobis est eligendi optio
+                cumque nihil impedit quo minus id quod maxime placeat
+                facere possimus, omnis voluptas assumenda est, omnis
+                dolor repellendus.
+
+              - >-
+                Temporibus autem quibusdam et aut officiis debitis aut
+                rerum necessitatibus saepe eveniet ut et voluptates
+                repudiandae sint et molestiae non recusandae.
+              - >-
+                **Lorem ipsum dolor sit amet:** consectetur adipiscing
+                elit, sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua. Ut enim ad minim veniam, quis
+                nostrud exercitation ullamco laboris.
+
+              - >-
+                *Sed ut perspiciatis unde omnis iste natus error sit
+                voluptatem accusantium doloremque laudantium*, totam rem
+                aperiam, eaque ipsa quae ab illo inventore veritatis
+                et quasi architecto beatae vitae dicta sunt explicabo.
+
+  # ==================== Page 2 ====================
+
+  - sections:
+      - title: Selected Repositories
+        type: entries
+        layout: inline
+        items:
+          - name: AlchemyReflection
+            subtitle: Database Abstraction
+            date: Oct 2026 – Ongoing
+            url: https://github.com/mirabelleding/AlchemyReflection
+            description: >-
+              An object-oriented interface for SQLAlchemy, centred on
+              method chaining, database reflection and interoperability
+              with Python data structures. Provides a consistent interface
+              for database interactions across multiple dialects, with
+              support for various tabular and native Python output formats.
+
+          - name: Stochasticity-Engine
+            subtitle: Stochastic Modelling
+            date: Coming soon
+            url: https://github.com/mirabelleding/Stochasticity-Engine
+            description: >-
+              A composable framework for modelling stochastic phenomena,
+              with an initial focus on temporal point processes,
+              statistical inference and probabilistic forecasting.
+              Explores the composition of mechanisms such as periodicity,
+              excitation, latent states and conditional mark distributions.
+
+          - name: MI77-Inventorium
+            subtitle: Concepts, Abstractions and Beyond
+            url: https://github.com/mirabelleding/MI77-Inventorium
+            description: >-
+              A collection of computational abstractions, technical
+              explorations and miscellaneous intellectual curiosities.
+              Encompasses reusable utilities, mathematical concepts,
+              programming experiments and assorted ideas accumulated
+              through exploration and practical experience.
+
+          - name: ApplyPilot
+            subtitle: Agentic Workflow Automation
+            date: Dec 2026 – Ongoing
+            url: https://github.com/mirabelleding/ApplyPilot
+            description: >-
+              A fork of an agent-driven job application system,
+              extended with configurable automation workflows
+              and execution controls. Explores the orchestration of
+              language models, autonomous agents and concurrent processes
+              within a structured application pipeline.
+
+          - name: MI77-ThemesStudio
+            subtitle: Development Environment Configuration
+            date: Oct 2026
+            url: https://github.com/mirabelleding/MI77-ThemesStudio
+            description: >-
+              An interactive configuration studio for exploring
+              and customizing the aesthetics of development environments.
+              Provides visual experimentation with colour palettes,
+              syntax highlighting and terminal styling, alongside
+              real-time previews and configuration export.
+
+          - name: QuantFin-AnalyticX
+            subtitle: Computational Finance
+            date: Jun 2025
+            url: https://github.com/mirabelleding/QuantFin-AnalyticX
+            description: >-
+              An interactive platform for derivatives pricing,
+              portfolio sensitivity analysis and hedging simulations.
+              Explores the practical applications of quantitative
+              financial models through numerical computations,
+              scenario analysis and interactive visualizations.
+
+          - name: DCGAN-Human-Face
+            subtitle: Generative Modelling
+            date: "2024"
+            url: https://github.com/mirabelleding/DCGAN-Human-Face
+            description: >-
+              An exploration of synthetic human face generation using
+              deep convolutional generative adversarial networks.
+              Focuses on generative modelling workflows, neural network
+              training and the synthesis of realistic visual outputs.
+
+          - name: Deep-Learning-Experiments
+            subtitle: Neural Networks & Generative Modelling
+            date: Dec 2024
+            url: https://github.com/mirabelleding/Deep-Learning-Experiments
+            description: >-
+              A collection of experiments in neural network
+              architectures, model optimization and deep learning
+              applications. Includes implementations of multilayer
+              perceptrons, convolutional neural networks and generative
+              adversarial networks for predictive and generative tasks.
+
+          - name: Computational-Experiments
+            subtitle: Computational Methods
+            date: 2023 – 2025
+            url: https://github.com/mirabelleding/Computational-Experiments
+            description: >-
+              A collection of experiments in statistical learning,
+              probabilistic reasoning, numerical simulation and
+              computational optimization. Covers a variety of methods,
+              including Bayesian networks, genetic algorithms,
+              Monte Carlo simulation and classical machine learning.
+
+      - title: Education
+        type: entries
+        layout: stacked
+        items:
+          - name: School Name
+            subtitle: Degree Name, Major
+            date: 2026
+            details:
+              - "Concentration: xxxxx"
+
+          - name: School Name
+            subtitle: Degree Name, Major
+            date: 2025
+            details:
+              - "Distinction: Summa Cum Laude"
+
+          - name: School Name
+            subtitle: Degree Name, Major
+            date: 2023
+            details:
+              - "GPA: XX/XX"
+
+      - title: Additional Skills
+        type: categorized
+        items:
+          Liberal Arts:
+            - Photo Modelling
+            - Philosophical Reflection
+            - Literary Writing
+
+          Certifications:
+            - Some Professional Certification
+            - Some Technical Certification
+
+          Languages:
+            - Some Linguistic Languages *(various fluencies)*
+
+      - title: About This Document
+        type: paragraph
+        content: >-
+          Composed in YAML, styled with CSS and rendered with
+          [CVRender](https://github.com/mirabelleding/CVRender).
+          Featuring configurable section layouts, inline Markdown
+          styling (*italic*, **bold**, ***both***), embedded hyperlinks
+          and HTML/PDF output.

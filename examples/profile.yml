@@ -306,10 +306,12 @@ pages:
       - title: Additional Skills
         type: categorized
         items:
-          Liberal Arts:
+          Miscellaneous:
             - Photo Modelling
             - Philosophical Reflection
             - Literary Writing
+            - Brewing coffee
+            - Wine appreciation
 
           Certifications:
             - Some Professional Certification

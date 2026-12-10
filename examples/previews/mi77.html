@@ -1,0 +1,687 @@
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MI77-LAB | CV</title>
+    <style>:root {
+    --font-body: "Helvetica Neue", Arial, sans-serif;
+    --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --page-width: 8.5in;
+    --page-height: 11in;
+    --page-padding: .46in .62in .40in;
+    --body-size: 10pt;
+    --body-line-height: 1.32;
+    --content-scale: 1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font: var(--body-size)/var(--body-line-height) var(--font-body);
+}
+
+.page {
+    width: var(--page-width);
+    min-height: var(--page-height);
+    margin: 24px auto;
+    padding: var(--page-padding);
+    background: var(--paper);
+    box-shadow: 0 2px 14px var(--shadow);
+}
+
+.page-content { display: flow-root; }
+
+header {
+    margin-bottom: 15px;
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+}
+
+h1 {
+    color: var(--name);
+    font-size: 20pt;
+    font-weight: 650;
+    letter-spacing: -.8px;
+    line-height: 1.12;
+    margin: 0 0 4px;
+}
+
+.role {
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.subtitle {
+    color: var(--accent);
+    font-size: 11pt;
+    font-weight: 500;
+    margin: 0 0 8px;
+}
+
+.contact {
+    font-size: 9.3pt;
+    color: var(--accent);
+    display: flex;
+    gap: 5px 10px;
+    flex-wrap: wrap;
+    align-items: baseline;
+}
+
+.contact > * + *::before {
+    content: "·";
+    display: inline-block;
+    margin-right: 10px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.contact a { color: var(--accent); text-decoration: none; }
+.contact a[href^="https://"], .contact a[href^="http://"] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+h3 a, h3 a:hover, h3 a:visited {
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+}
+
+section { margin-top: 12px; }
+.page-content > section:first-child { margin-top: 0; }
+
+h2 {
+    font-family: var(--mono);
+    font-size: 12pt;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 7px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--rule);
+}
+
+h3 {
+    font-size: 10.8pt;
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--accent-secondary);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.role { font-weight: 600; font-size: 10.2pt; margin-top: 2px; }
+p { margin: 4px 0 0; }
+
+.entry { margin-bottom: 10px; break-inside: avoid; }
+.entry:last-child { margin-bottom: 0; }
+.entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+}
+.entry-meta { display: flex; gap: 10px; align-items: baseline; flex-shrink: 0; }
+.entry-meta:empty { display: none; }
+.date {
+    font-family: var(--mono);
+    font-size: 8.5pt;
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.location, .entry--inline .entry-subtitle {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 9.5pt;
+}
+
+.bullets { padding-left: 16px; margin: 5px 0 0; }
+.bullets li { padding-left: 2px; margin: 2px 0; }
+.bullets li::marker { color: var(--accent); font-size: .8em; }
+
+.timeline {
+    list-style: none;
+    padding: 0;
+    margin: 7px 0 7px 3px;
+    position: relative;
+}
+.timeline li { position: relative; padding: 0 0 6px 17px; margin: 0; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 11px;
+    bottom: -5px;
+    width: 1px;
+    background: var(--timeline-rule);
+}
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1.5px solid var(--accent);
+    z-index: 1;
+}
+.timeline .role { margin: 0; }
+
+.entry--stacked .entry-subtitle { margin-top: 1px; padding-left: 8px; }
+.detail { padding-left: 20px; margin-top: 2px; color: var(--ink); }
+.entry--inline { margin-bottom: 8px; }
+.entry--inline h3 { font-size: 10.7pt; }
+.entry--inline p { margin-top: 3px; }
+.section--categorized p { margin: 0 0 4px; }
+.section--categorized strong { color: var(--accent-secondary); font-weight: 650; }
+
+@media screen and (max-width: 850px) {
+    .page { width: calc(100% - 24px); min-height: auto; padding: 30px 26px; margin: 12px auto; }
+    .entry-head, .entry-meta { flex-wrap: wrap; gap: 2px 10px; }
+}
+
+@page {
+    size: var(--page-width) var(--page-height);
+    margin: 0;
+}
+
+@media print {
+    :root {
+        --page-padding: .36in .55in .32in;
+        --body-size: 9.7pt;
+        --body-line-height: 1.28;
+    }
+    body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { margin: 0; box-shadow: none; break-after: page; }
+    .page:last-child { break-after: auto; }
+    /* The PDF renderer will set --content-scale after measuring all pages. */
+    .page-content { zoom: var(--content-scale); }
+    section { margin-top: 10px; }
+    header { margin-bottom: 12px; }
+    .bullets li { margin: 1px 0; }
+    .entry { margin-bottom: 8px; }
+    .entry--inline { margin-bottom: 6px; }
+    a { text-decoration: none; }
+}
+
+:root {
+    color-scheme: light;
+    --ink: #252525;
+    --muted: #666666;
+    --accent: #252525;
+    --accent-secondary: #404040;
+    --accent-soft: #eeeeee;
+    --rule: #d4d4d4;
+    --paper: #ffffff;
+    --name: #252525;
+    --canvas: #eeeeee;
+    --shadow: #00000012;
+    --timeline-rule: #aaaaaa;
+}
+
+/* The MI77 palette, with html in dark background and printed PDF in light background */
+
+:root {
+    --ink: #29272e;
+    --muted: #706a76;
+    --accent: #584868;
+    --accent-secondary: #6e5e7b;
+    --accent-soft: #f0ecf3;
+    --rule: #ddd7e2;
+    --paper: #ffffff;
+    --name: #3c2750;
+    --timeline-rule: #a8a0ce;
+}
+
+@media screen {
+    :root {
+        color-scheme: dark;
+        --ink: #d8d8df;
+        --muted: #a4a4b1;
+        --accent: #9a86db;
+        --accent-secondary: #b8b0cc;
+        --accent-soft: #38334b;
+        --rule: #41404a;
+        --paper: #1a1a1a;
+        --name: var(--ink);
+        --canvas: #121212;
+        --shadow: #00000033;
+        --timeline-rule: var(--rule);
+    }
+}
+</style>
+</head>
+<body>
+    <main>
+        
+            <article class="page">
+                <div class="page-content">
+                    
+                        
+                        <header>
+                            <h1>MI77-LAB</h1>
+                            
+                            
+                                <div class="contact">
+                                    <span>CyberRealm, Any</span>
+                                    <span><a href="mailto:admin@mi77.lab">admin@mi77.lab</a></span>
+                                    <span><a href="tel:+77777777777">+7 777 777 7777</a></span>
+                                    
+                                        <a href="https://www.linkedin.com/">LinkedIn</a>
+                                    
+                                        <a href="https://github.com/mirabelleding">GitHub</a>
+                                    
+                                </div>
+                            
+                        </header>
+                    
+                    
+                        <section class="section--paragraph">
+                            <h2>Profile Summary</h2>
+                            
+                                <p>A collection of projects encompassing software engineering, applied mathematics and creative experimentation, with an appreciation for elegant design, meaningful abstractions and the realization of ideas.
+</p>
+                            
+                        </section>
+                    
+                        <section class="section--categorized">
+                            <h2>Technical Skills</h2>
+                            
+                                
+                                    <p><strong>Languages:</strong> Python, SQL, Bash, HTML, CSS</p>
+                                
+                                    <p><strong>Software Development:</strong> Software architecture, API design, Library development, Workflow automation</p>
+                                
+                                    <p><strong>Computational Methods:</strong> Statistical inference, Stochastic modelling, Numerical simulation, Optimization</p>
+                                
+                                    <p><strong>Artificial Intelligence:</strong> Machine learning, Neural networks, Generative models</p>
+                                
+                                    <p><strong>Infrastructure:</strong> Database systems, Containerization, Cloud computing</p>
+                                
+                                    <p><strong>Data Engineering:</strong> Relational data modelling, Database abstraction, Data transformation, ETL pipelines</p>
+                                
+                            
+                        </section>
+                    
+                        <section class="section--entries">
+                            <h2>Professional Experience</h2>
+                            
+                                
+                                    
+    <div class="entry entry--two_row">
+        
+            <div class="entry-head">
+                <h3>MI77-LAB</h3>
+                <span class="location">CyberRealm, Any</span>
+            </div>
+            
+                <div class="entry-head">
+                    <span class="role">C-Inspiration-O</span>
+                    <span class="date">Always – Present</span>
+                </div>
+            
+        
+        
+        
+        
+        
+    <ul class="bullets">
+        <li>experiment with ideas, inspirations, occasionally magic, and maybe more...</li><li>Explore various programming paradigms, software architectures and computational methods through the development of libraries, applications and experimental projects.</li><li>Develop reusable abstractions and utilities arising from practical needs, technical curiosities and spontaneous moments of inspiration.</li><li>Investigate mathematical and statistical concepts through computational experiments, numerical implementations and interactive visualizations.</li><li>Experiment with emerging technologies, intelligent agents and automation to explore alternative approaches to repetitive tasks and everyday inconveniences.</li><li>Explore the aesthetic aspects of software development, including typography, colour palettes, interface design and the customization of development environments.</li><li>Maintain a collection of open-source projects available on <a href="https://github.com/mirabelleding">GitHub</a>.</li>
+    </ul>
+
+    </div>
+
+                                
+                                    
+    <div class="entry entry--two_row">
+        
+            <div class="entry-head">
+                <h3>Some Organization</h3>
+                <span class="location">Some City, State</span>
+            </div>
+            
+        
+        
+    <ol class="timeline">
+        
+            <li>
+                <div class="entry-head">
+                    <span class="role">Some Role</span>
+                    <div class="entry-meta">
+    
+    <span class="date">Jan 2026 – Dec 2026</span>
+</div>
+                </div>
+            </li>
+        
+            <li>
+                <div class="entry-head">
+                    <span class="role">Other Role</span>
+                    <div class="entry-meta">
+    
+    <span class="date">Jan 2024 – Dec 2025</span>
+</div>
+                </div>
+            </li>
+        
+            <li>
+                <div class="entry-head">
+                    <span class="role">Maybe Another Role</span>
+                    <div class="entry-meta">
+    
+    <span class="date">Jan 2023 – Dec 2023</span>
+</div>
+                </div>
+            </li>
+        
+    </ol>
+
+        
+        
+        
+    <ul class="bullets">
+        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</li><li>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</li><li>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab. <em>Hopefully not a boring job.</em> illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</li><li>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</li><li>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</li><li>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.</li><li>Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus.</li><li>Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae.</li><li><strong>Lorem ipsum dolor sit amet:</strong> consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</li><li><em>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium</em>, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</li>
+    </ul>
+
+    </div>
+
+                                
+                            
+                        </section>
+                    
+                </div>
+            </article>
+        
+            <article class="page">
+                <div class="page-content">
+                    
+                    
+                        <section class="section--entries">
+                            <h2>Selected Repositories</h2>
+                            
+                                
+                                    
+    <div class="entry entry--inline">
+        
+            <div class="entry-head">
+                <h3><a href="https://github.com/mirabelleding/AlchemyReflection">AlchemyReflection</a> <span class="entry-subtitle">| Database Abstraction</span></h3>
+                <div class="entry-meta">
+    
+    <span class="date">Oct 2026 – Ongoing</span>
+</div>
+            </div>
+        
+        
+        <p>An object-oriented interface for SQLAlchemy, centred on method chaining, database reflection and interoperability with Python data structures. Provides a consistent interface for database interactions across multiple dialects, with support for various tabular and native Python output formats.</p>
+        
+        
+    </div>
+
+                                
+                                    
+    <div class="entry entry--inline">
+        
+            <div class="entry-head">
+                <h3><a href="https://github.com/mirabelleding/Stochasticity-Engine">Stochasticity-Engine</a> <span class="entry-subtitle">| Stochastic Modelling</span></h3>
+                <div class="entry-meta">
+    
+    <span class="date">Coming soon</span>
+</div>
+            </div>
+        
+        
+        <p>A composable framework for modelling stochastic phenomena, with an initial focus on temporal point processes, statistical inference and probabilistic forecasting. Explores the composition of mechanisms such as periodicity, excitation, latent states and conditional mark distributions.</p>
+        
+        
+    </div>
+
+                                
+                                    
+    <div class="entry entry--inline">
+        
+            <div class="entry-head">
+                <h3><a href="https://github.com/mirabelleding/MI77-Inventorium">MI77-Inventorium</a> <span class="entry-subtitle">| Concepts, Abstractions and Beyond</span></h3>
+                <div class="entry-meta">
+    
+    
+</div>
+            </div>
+        
+        
+        <p>A collection of computational abstractions, technical explorations and miscellaneous intellectual curiosities. Encompasses reusable utilities, mathematical concepts, programming experiments and assorted ideas accumulated through exploration and practical experience.</p>
+        
+        
+    </div>
+
+                                
+                                    
+    <div class="entry entry--inline">
+        
+            <div class="entry-head">
+                <h3><a href="https://github.com/mirabelleding/ApplyPilot">ApplyPilot</a> <span class="entry-subtitle">| Agentic Workflow Automation</span></h3>
+                <div class="entry-meta">
+    
+    <span class="date">Dec 2026 – Ongoing</span>
+</div>
+            </div>
+        
+        
+        <p>A fork of an agent-driven job application system, extended with configurable automation workflows and execution controls. Explores the orchestration of language models, autonomous agents and concurrent processes within a structured application pipeline.</p>
+        
+        
+    </div>
+
+                                
+                                    
+    <div class="entry entry--inline">
+        
+            <div class="entry-head">
+                <h3><a href="https://github.com/mirabelleding/MI77-ThemesStudio">MI77-ThemesStudio</a> <span class="entry-subtitle">| Development Environment Configuration</span></h3>
+                <div class="entry-meta">
+    
+    <span class="date">Oct 2026</span>
+</div>
+            </div>
+        
+        
+        <p>An interactive configuration studio for exploring and customizing the aesthetics of development environments. Provides visual experimentation with colour palettes, syntax highlighting and terminal styling, alongside real-time previews and configuration export.</p>
+        
+        
+    </div>
+
+                                
+                                    
+    <div class="entry entry--inline">
+        
+            <div class="entry-head">
+                <h3><a href="https://github.com/mirabelleding/QuantFin-AnalyticX">QuantFin-AnalyticX</a> <span class="entry-subtitle">| Computational Finance</span></h3>
+                <div class="entry-meta">
+    
+    <span class="date">Jun 2025</span>
+</div>
+            </div>
+        
+        
+        <p>An interactive platform for derivatives pricing, portfolio sensitivity analysis and hedging simulations. Explores the practical applications of quantitative financial models through numerical computations, scenario analysis and interactive visualizations.</p>
+        
+        
+    </div>
+
+                                
+                                    
+    <div class="entry entry--inline">
+        
+            <div class="entry-head">
+                <h3><a href="https://github.com/mirabelleding/DCGAN-Human-Face">DCGAN-Human-Face</a> <span class="entry-subtitle">| Generative Modelling</span></h3>
+                <div class="entry-meta">
+    
+    <span class="date">2024</span>
+</div>
+            </div>
+        
+        
+        <p>An exploration of synthetic human face generation using deep convolutional generative adversarial networks. Focuses on generative modelling workflows, neural network training and the synthesis of realistic visual outputs.</p>
+        
+        
+    </div>
+
+                                
+                                    
+    <div class="entry entry--inline">
+        
+            <div class="entry-head">
+                <h3><a href="https://github.com/mirabelleding/Deep-Learning-Experiments">Deep-Learning-Experiments</a> <span class="entry-subtitle">| Neural Networks &amp; Generative Modelling</span></h3>
+                <div class="entry-meta">
+    
+    <span class="date">Dec 2024</span>
+</div>
+            </div>
+        
+        
+        <p>A collection of experiments in neural network architectures, model optimization and deep learning applications. Includes implementations of multilayer perceptrons, convolutional neural networks and generative adversarial networks for predictive and generative tasks.</p>
+        
+        
+    </div>
+
+                                
+                                    
+    <div class="entry entry--inline">
+        
+            <div class="entry-head">
+                <h3><a href="https://github.com/mirabelleding/Computational-Experiments">Computational-Experiments</a> <span class="entry-subtitle">| Computational Methods</span></h3>
+                <div class="entry-meta">
+    
+    <span class="date">2023 – 2025</span>
+</div>
+            </div>
+        
+        
+        <p>A collection of experiments in statistical learning, probabilistic reasoning, numerical simulation and computational optimization. Covers a variety of methods, including Bayesian networks, genetic algorithms, Monte Carlo simulation and classical machine learning.</p>
+        
+        
+    </div>
+
+                                
+                            
+                        </section>
+                    
+                        <section class="section--entries">
+                            <h2>Education</h2>
+                            
+                                
+                                    
+    <div class="entry entry--stacked">
+        
+            <div class="entry-head">
+                <h3>School Name</h3>
+                <div class="entry-meta">
+    
+    <span class="date">2026</span>
+</div>
+            </div>
+            <div class="entry-subtitle">Degree Name, Major</div>
+        
+        
+        
+        
+            <div class="detail">· Concentration: xxxxx</div>
+        
+        
+    </div>
+
+                                
+                                    
+    <div class="entry entry--stacked">
+        
+            <div class="entry-head">
+                <h3>School Name</h3>
+                <div class="entry-meta">
+    
+    <span class="date">2025</span>
+</div>
+            </div>
+            <div class="entry-subtitle">Degree Name, Major</div>
+        
+        
+        
+        
+            <div class="detail">· Distinction: Summa Cum Laude</div>
+        
+        
+    </div>
+
+                                
+                                    
+    <div class="entry entry--stacked">
+        
+            <div class="entry-head">
+                <h3>School Name</h3>
+                <div class="entry-meta">
+    
+    <span class="date">2023</span>
+</div>
+            </div>
+            <div class="entry-subtitle">Degree Name, Major</div>
+        
+        
+        
+        
+            <div class="detail">· GPA: XX/XX</div>
+        
+        
+    </div>
+
+                                
+                            
+                        </section>
+                    
+                        <section class="section--categorized">
+                            <h2>Additional Skills</h2>
+                            
+                                
+                                    <p><strong>Miscellaneous:</strong> Photo Modelling, Philosophical Reflection, Literary Writing, Brewing coffee, Wine appreciation</p>
+                                
+                                    <p><strong>Certifications:</strong> Some Professional Certification, Some Technical Certification</p>
+                                
+                                    <p><strong>Languages:</strong> Some Linguistic Languages <em>(various fluencies)</em></p>
+                                
+                            
+                        </section>
+                    
+                        <section class="section--paragraph">
+                            <h2>About This Document</h2>
+                            
+                                <p>Composed in YAML, styled with CSS and rendered with <a href="https://github.com/mirabelleding/CVRender">CVRender</a>. Featuring configurable section layouts, inline Markdown styling (<em>italic</em>, <strong>bold</strong>, <em><strong>both</strong></em>), embedded hyperlinks and HTML/PDF output.</p>
+                            
+                        </section>
+                    
+                </div>
+            </article>
+        
+    </main>
+</body>
+</html>

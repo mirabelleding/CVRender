@@ -90,6 +90,7 @@ h3 a, h3 a:hover, h3 a:visited {
 
 section { margin-top: 12px; }
 .page-content > section:first-child { margin-top: 0; }
+section > .section-intro { margin: 0 0 10px; }
 
 h2 {
     font-family: var(--mono);

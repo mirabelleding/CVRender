@@ -56,3 +56,36 @@ def test_invalid_section_type(document_data):
 def test_invalid_url():
     with pytest.raises(ValidationError):
         Entry(name="Example", url="not-a-url")
+
+@pytest.mark.parametrize("intro", [
+    None,
+    "",
+    "An introductory paragraph with **Markdown**.",
+])
+def test_section_intro(document_data, intro):
+    for section in document_data["pages"][0]["sections"]:
+        section["intro"] = intro
+
+    document = Document.model_validate(document_data)
+
+    assert all(
+        section.intro == intro
+        for section in document.pages[0].sections
+    )
+
+
+def test_section_intro_default(document_data):
+    document = Document.model_validate(document_data)
+
+    assert all(
+        section.intro is None
+        for section in document.pages[0].sections
+    )
+
+
+@pytest.mark.parametrize("intro", [123, True, [], {}])
+def test_invalid_section_intro(document_data, intro):
+    document_data["pages"][0]["sections"][0]["intro"] = intro
+
+    with pytest.raises(ValidationError):
+        Document.model_validate(document_data)

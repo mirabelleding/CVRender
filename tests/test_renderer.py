@@ -1,4 +1,5 @@
 import pytest
+from ruamel.yaml import YAML
 from ruamel.yaml.constructor import DuplicateKeyError
 
 from cvrender import Renderer
@@ -85,3 +86,42 @@ def test_invalid_output_format(renderer, tmp_path):
 def test_invalid_min_scale(renderer, tmp_path, scale):
     with pytest.raises(ValueError, match="min_scale"):
         renderer(tmp_path / "resume.pdf", min_scale=scale)
+
+
+def test_section_intro_rendering(document_data, tmp_path):
+    for section in document_data["pages"][0]["sections"]:
+        section["intro"] = "An introduction with **bold** and *italic*."
+
+    source = tmp_path / "profile.yml"
+    YAML().dump(document_data, source)
+
+    output = Renderer(source)(tmp_path / "resume.html")
+    html = output.read_text(encoding="utf-8")
+
+    intro = (
+        '<p class="section-intro">'
+        'An introduction with <strong>bold</strong> and <em>italic</em>.'
+        '</p>'
+    )
+
+    assert html.count(intro) == 4
+
+    for section in document_data["pages"][0]["sections"]:
+        heading = f"<h2>{section['title']}</h2>"
+        following = html.split(heading, 1)[1].lstrip()
+
+        assert following.startswith(intro)
+
+
+@pytest.mark.parametrize("intro", [None, ""])
+def test_empty_section_intro_rendering(document_data, tmp_path, intro):
+    for section in document_data["pages"][0]["sections"]:
+        section["intro"] = intro
+
+    source = tmp_path / "profile.yml"
+    YAML().dump(document_data, source)
+
+    output = Renderer(source)(tmp_path / "resume.html")
+    html = output.read_text(encoding="utf-8")
+
+    assert '<p class="section-intro">' not in html

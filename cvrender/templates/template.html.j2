@@ -99,6 +99,9 @@
                     {% for section in page.sections %}
                         <section class="section--{{ section.type }}">
                             <h2>{{ section.title }}</h2>
+                            {% if section.get('intro') %}
+                                <p class="section-intro">{{ section.intro | inline }}</p>
+                            {% endif %}
                             {% if section.type == 'paragraph' %}
                                 <p>{{ section.content | inline }}</p>
                             {% elif section.type == 'categorized' %}

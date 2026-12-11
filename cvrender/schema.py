@@ -42,6 +42,7 @@ class Entry(Schema):
 
 class BaseSection(Schema):
     title: str
+    intro: str | None = None
 
 
 class ParagraphSection(BaseSection):

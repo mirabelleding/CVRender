@@ -25,8 +25,8 @@
 # Quote Markdown strings when they begin with special characters.
 # Example: "**Important information**"
 #
-# Markdown is supported in descriptive text, subtitles, details,
-# highlights and list items, but not in every field.
+# Markdown is supported in section introductions, descriptive text,
+# subtitles, details, highlights and list items, but not in every field.
 #
 # Rendering:
 #   cvrender profile.yml
@@ -62,7 +62,13 @@ profile:
 # Each page must contain at least one section.
 #
 # Sections appear in the order in which they are defined.
-# Section titles are customizable.
+#
+# Common section fields:
+#   title  Required; section heading
+#   type   Required; determines the section structure
+#   intro  Optional; introductory paragraph displayed beneath the
+#          section heading and before the section content.
+#          Supports inline Markdown formatting.
 #
 # Supported section types:
 #   paragraph    A block of descriptive text
@@ -137,6 +143,11 @@ pages:
       - title: Experience
         type: entries
         layout: two_row
+
+        # intro: >-
+        #   An introductory paragraph providing context for the
+        #   entries in this section.
+
         items:
           - name: Company Name
             subtitle: Position

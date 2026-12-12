@@ -7,6 +7,8 @@
 [![License](https://img.shields.io/github/license/mirabelleding/CVRender?style=flat-square&label=License)](LICENSE)
 </br>
 [![Tests](https://img.shields.io/github/actions/workflow/status/mirabelleding/CVRender/tests.yml?branch=main&style=flat-square&label=Tests)](https://github.com/mirabelleding/CVRender/actions/workflows/tests.yml)
+&nbsp;
+[![Coverage](https://img.shields.io/badge/Coverage-%E2%89%A595%25-green?style=flat-square)](pyproject.toml)
 
 A declarative CV renderer for generating HTML and PDF documents from structured YAML specifications, with configurable layouts, interchangeable themes, inline Markdown and custom CSS styling.
 

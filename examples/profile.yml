@@ -4,6 +4,8 @@
 #   |   Literal string, preserve line breaks
 #   |-  Literal string, preserve line breaks and strip trailing newline
 
+font_scale: 1.1
+
 profile:
   name: MI77-LAB
   location: CyberRealm, Any
@@ -17,53 +19,44 @@ pages:
   # ==================== Page 1 ====================
 
   - sections:
-      - title: Profile Summary
+      - title: ""
         type: paragraph
-        content: >
-          A collection of projects encompassing software engineering,
-          applied mathematics and creative experimentation, with an
-          appreciation for elegant design, meaningful abstractions
-          and the realization of ideas.
+        content:  |-
+          ***Computation, and the art of composition.***
 
-      - title: Tecgnical Skills
+          Abstraction · Composition · Implementation · Optimization · Architecture
+
+      - title: Domains
         type: categorized
         items:
-          Languages:
-            - Python
-            - SQL
-            - Bash
-            - HTML
-            - CSS
-
           Software Development:
-            - Software architecture
-            - API design
-            - Library development
-            - Workflow automation
+            - Composable architecture
+            - Reusable abstraction
+            - Workflow orchestration
+            - Developer tooling
+            - CI/CD
 
-          Computational Methods:
-            - Statistical inference
+          Computational Modelling:
             - Stochastic modelling
-            - Numerical simulation
-            - Optimization
+            - Probabilistic inference
+            - Scientific computing
+            - Algorithmic optimization
 
           Artificial Intelligence:
             - Machine learning
             - Neural networks
-            - Generative models
+            - Computer vision
+            - NLP
+            - Agentic systems
+            - Intelligent automation
 
-          Infrastructure:
-            - Database systems
-            - Containerization
-            - Cloud computing
+          Data & Infrastructure:
+            - Database engineering
+            - Data pipelines
+            - Query optimization
+            - Interoperability
 
-          Data Engineering:
-            - Relational data modelling
-            - Database abstraction
-            - Data transformation
-            - ETL pipelines
-
-      - title: Professional Experience
+      - title: Engagements
         type: entries
         layout: two_row
         items:
@@ -71,84 +64,127 @@ pages:
             location: CyberRealm, Any
             subtitle: C-Inspiration-O
             date: Always – Present
-
             highlights:
-              - >-
-                experiment with ideas, inspirations, occasionally magic, and maybe more...
-
-              - >-
-                Explore various programming paradigms, software architectures
-                and computational methods through the development of libraries,
-                applications and experimental projects.
-
-              - >-
-                Develop reusable abstractions and utilities arising from
-                practical needs, technical curiosities and spontaneous
-                moments of inspiration.
-
-              - >-
-                Investigate mathematical and statistical concepts through
-                computational experiments, numerical implementations and
-                interactive visualizations.
-
-              - >-
-                Experiment with emerging technologies, intelligent agents
-                and automation to explore alternative approaches to
-                repetitive tasks and everyday inconveniences.
-              - >-
-                Explore the aesthetic aspects of software development,
-                including typography, colour palettes, interface design
-                and the customization of development environments.
-
               - >-
                 Maintain a collection of open-source projects available
                 on [GitHub](https://github.com/mirabelleding).
+              - Experiment with ideas, inspirations and occasionally magic.
+              - Build interesting software.
 
           - name: Some Organization
             location: Some City, State
-
             timeline:
               - subtitle: Some Role
                 date: Jan 2026 – Dec 2026
 
               - subtitle: Other Role
-                date: Jan 2024 – Dec 2025
+                date: Jan 2025 – Dec 2025
 
               - subtitle: Maybe Another Role
-                date: Jan 2023 – Dec 2023
+                date: Jan 2024 – Dec 2024
 
             highlights:
               - >-
+                **Demonstration of timeline-based rendering
+                for multiple roles within a single organization.**
+              - >-
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-                sed do eiusmod tempor incididunt ut labore et dolore
-                magna aliqua. Ut enim ad minim veniam, quis nostrud
-                exercitation ullamco laboris nisi ut aliquip ex ea
-                commodo consequat.
+                sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                *Hopefully not a boring job.*
 
-              - >-
-                Sed ut perspiciatis unde omnis iste natus error sit
-                voluptatem accusantium doloremque laudantium, totam rem
-                aperiam, eaque ipsa quae ab. *Hopefully not a boring job.*
-                illo inventore veritatis et quasi architecto beatae vitae
-                dicta sunt explicabo.
+      - title: Repositories
+        type: entries
+        layout: inline
+        intro: "*Computation, and the art of composition.*"
+        items:
+          - name: Aptivi-Laboratoire
+            subtitle: Agentic Automation
+            date: Dec 2026 – Ongoing
+            url: https://github.com/mirabelleding/Aptivi-Laboratoire
+            description: |-
+                Agentic automation framework combining machine intelligence with deterministic execution.
 
-              - >-
-                At vero eos et accusamus et iusto odio dignissimos
-                ducimus qui blanditiis praesentium voluptatum deleniti
-                atque corrupti quos dolores et quas molestias excepturi
-                sint occaecati cupiditate non provident.
+          - name: AlchemyReflection
+            subtitle: Database Abstraction
+            date: Oct 2026 – Ongoing
+            url: https://github.com/mirabelleding/AlchemyReflection
+            description: |-
+                Object-oriented abstraction over SQLAlchemy, built around composable interfaces and method chaining.
 
-              - >-
-                *Sed ut perspiciatis unde omnis iste natus error sit
-                voluptatem accusantium doloremque laudantium*, totam rem
-                aperiam, eaque ipsa quae ab illo inventore veritatis
-                et quasi architecto beatae vitae dicta sunt explicabo.
+          - name: Stochasticity-Engine
+            subtitle: Stochastic Modelling
+            date: Nov 2026 – Ongoing
+            url: https://github.com/mirabelleding/Stochasticity-Engine
+            description: |-
+                Composable computational framework for the modelling, simulation and investigation of stochastic phenomena.
+
+          - name: Stochasticity-Web
+            subtitle: Computational Web Application
+            date: Dec 2026 – Ongoing
+            url: https://github.com/mirabelleding/Stochasticity-Web
+            description: |-
+              Web application for stochastic modelling, empirical study management and probabilistic forecasting.
+
+          - name: Websitize
+            subtitle: Static Website Generation
+            date: Dec 2026
+            url: https://github.com/mirabelleding/Websitize
+            description: |-
+                Lightweight, configurable static website generator for transforming Markdown collections into structured, navigable websites.
+
+          - name: CVRender
+            subtitle: Document Rendering
+            date: Dec 2026 – Ongoing
+            url: https://github.com/mirabelleding/CVRender
+            description: |-
+                Configurable CV renderer with YAML-based composition, interchangeable themes and HTML/PDF output.
+
+          - name: MI77-Inventorium
+            subtitle: Python Utilities
+            url: https://github.com/mirabelleding/MI77-Inventorium
+            description: |-
+                Concepts, abstractions, and beyond, by MI77-LAB
+
+          - name: MI77-ThemesStudio
+            subtitle: Themes and Styling
+            date: Oct 2026
+            url: https://github.com/mirabelleding/MI77-ThemesStudio
+            description: |-
+                Interactive configuration studio for customizing development environments, by MI77-LAB.
+
+          - name: QuantFin-AnalyticX
+            subtitle: Quantitative Finance
+            date: Jun 2025
+            url: https://github.com/mirabelleding/QuantFin-AnalyticX
+            description: |-
+                An interactive platform for derivative valuation, hedging simulation and risk analytics.
+
+          - name: DCGAN-Human-Face
+            subtitle: Generative Modelling
+            date: Dec 2024
+            url: https://github.com/mirabelleding/DCGAN-Human-Face
+            description: |-
+                Human face synthesis using Deep Convolutional Generative Adversarial Networks (DCGAN).
+
+          - name: Deep-Learning-Compilation
+            subtitle: Deep Learning
+            date: Dec 2024
+            url: https://github.com/mirabelleding/Deep-Learning-Compilation
+            description: |-
+                Neural network architectures, hyperparameter optimization and performance evaluation.
+
+          - name: Applied-Computation-Compilation
+            subtitle: Computational Methods
+            date: 2023 – 2025
+            url: https://github.com/mirabelleding/Applied-Computation-Compilation
+            description: |-
+                Machine learning, optimization, statistical modelling, and data analytics.
+
 
       - title: Education
         type: entries
         layout: stacked
         items:
-
           - name: School Name
             subtitle: Degree Name, Major
             date: 2026
@@ -166,150 +202,16 @@ pages:
             date: 2023
             details:
               - "Concentration: xxx"
-  # ==================== Page 2 ====================
 
-  - sections:
-      - title: Selected Repositories
-        type: entries
-        layout: inline
-        intro: >-
-              Development and maintenance of open-source software encompassing
-              computational frameworks, agentic systems, database abstractions
-              and developer tooling.
-
-        items:
-          - name: ApplyPilot-Laboratoire
-            subtitle: Adaptive Agentic Automation
-            date: Dec 2026 – Ongoing
-            url: https://github.com/mirabelleding/ApplyPilot-Laboratoire
-            description: >-
-              An extended open-source agentic automation system incorporating
-              persistent learning, concurrent execution, deterministic browser
-              integrations and computational expenditure monitoring. Emphasizes
-              adaptability, execution reliability and architectural coherence.
-
-          - name: AlchemyReflection
-            subtitle: Database Abstraction
-            date: Oct 2026 – Ongoing
-            url: https://github.com/mirabelleding/AlchemyReflection
-            description: >-
-              An object-oriented interface for SQLAlchemy, centred on
-              method chaining, database reflection and interoperability
-              with Python data structures. Provides a consistent interface
-              for database interactions across multiple dialects, with
-              support for various tabular and native Python output formats.
-
-          - name: Stochasticity-Engine
-            subtitle: Computational & Stochastic Modelling
-            date: Nov 2026 – Ongoing
-            url: https://github.com/mirabelleding/Stochasticity-Engine
-            description: >-
-              A composable computational framework for modelling stochastic
-              phenomena, encompassing temporal point processes, likelihood-based
-              inference, numerical optimization and probabilistic forecasting.
-              Supports the composition of mechanisms such as periodicity,
-              excitation, changepoints and latent-state dynamics.
-
-          - name: CVRender
-            subtitle: Declarative Document Rendering
-            date: Dec 2026 – Ongoing
-            url: https://github.com/mirabelleding/CVRender
-            description: >-
-              A declarative document rendering engine transforming structured
-              YAML specifications into themed HTML and PDF documents.
-              Emphasizes the separation of content, presentation and rendering
-              through validated schemas, configurable layouts and extensible
-              stylesheets.
-
-          - name: MI77-Inventorium
-            subtitle: Concepts, Abstractions and Beyond
-            url: https://github.com/mirabelleding/MI77-Inventorium
-            description: >-
-              A collection of computational abstractions, technical
-              explorations and miscellaneous intellectual curiosities.
-              Encompasses reusable utilities, mathematical concepts,
-              programming experiments and assorted ideas accumulated
-              through exploration and practical experience.
-
-          - name: ApplyPilot
-            subtitle: Agentic Workflow Automation
-            date: Dec 2026 – Ongoing
-            url: https://github.com/mirabelleding/ApplyPilot
-            description: >-
-              A fork of an agent-driven job application system,
-              extended with configurable automation workflows
-              and execution controls. Explores the orchestration of
-              language models, autonomous agents and concurrent processes
-              within a structured application pipeline.
-
-          - name: MI77-ThemesStudio
-            subtitle: Development Environment Configuration
-            date: Oct 2026
-            url: https://github.com/mirabelleding/MI77-ThemesStudio
-            description: >-
-              An interactive configuration studio for exploring
-              and customizing the aesthetics of development environments.
-              Provides visual experimentation with colour palettes,
-              syntax highlighting and terminal styling, alongside
-              real-time previews and configuration export.
-
-          - name: QuantFin-AnalyticX
-            subtitle: Computational Finance
-            date: Jun 2025
-            url: https://github.com/mirabelleding/QuantFin-AnalyticX
-            description: >-
-              An interactive platform for derivatives pricing,
-              portfolio sensitivity analysis and hedging simulations.
-              Explores the practical applications of quantitative
-              financial models through numerical computations,
-              scenario analysis and interactive visualizations.
-
-          - name: DCGAN-Human-Face
-            subtitle: Generative Modelling
-            date: "2024"
-            url: https://github.com/mirabelleding/DCGAN-Human-Face
-            description: >-
-              An exploration of synthetic human face generation using
-              deep convolutional generative adversarial networks.
-              Focuses on generative modelling workflows, neural network
-              training and the synthesis of realistic visual outputs.
-
-          - name: Deep-Learning-Experiments
-            subtitle: Neural Networks & Generative Modelling
-            date: Dec 2024
-            url: https://github.com/mirabelleding/Deep-Learning-Experiments
-            description: >-
-              A collection of experiments in neural network
-              architectures, model optimization and deep learning
-              applications. Includes implementations of multilayer
-              perceptrons, convolutional neural networks and generative
-              adversarial networks for predictive and generative tasks.
-
-          - name: Computational-Experiments
-            subtitle: Computational Methods
-            date: 2023 – 2025
-            url: https://github.com/mirabelleding/Computational-Experiments
-            description: >-
-              A collection of experiments in statistical learning,
-              probabilistic reasoning, numerical simulation and
-              computational optimization. Covers a variety of methods,
-              including Bayesian networks, genetic algorithms,
-              Monte Carlo simulation and classical machine learning.
-
-
-      - title: Additional Skills
+      - title: Beyond Computation
         type: categorized
         items:
           Miscellaneous:
-            - Photo Modelling
-            - Philosophical Reflection
+            - Photo modelling
+            - Philosophical reflection
             - Literary Writing
             - Brewing coffee
             - Wine appreciation
-
-          Certifications:
-            - Some Professional Certification
-            - Some Technical Certification
 
           Languages:
             - Some Linguistic Languages *(various fluencies)*
@@ -317,8 +219,8 @@ pages:
       - title: About This Document
         type: paragraph
         content: >-
-          Composed in YAML, styled with CSS and rendered with
+          Written in YAML, styled with CSS and rendered with
           [CVRender](https://github.com/mirabelleding/CVRender).
-          Featuring configurable section layouts, section-level introductions,
-          inline Markdown styling (*italic*, **bold**, ***both***),
-          embedded hyperlinks and HTML/PDF output.
+          Demonstrates multiple entry layouts, role timelines,
+          categorized sections, hyperlinks and inline Markdown
+          (*italic*, **bold**, ***both***).

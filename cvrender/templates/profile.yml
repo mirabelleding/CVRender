@@ -22,6 +22,9 @@
 #   ***text***                  Bold and italic
 #   [text](https://example.com)  Hyperlink
 #
+# Literal block scalars (| and |-) preserve line breaks
+# in Markdown-enabled fields.
+#
 # Quote Markdown strings when they begin with special characters.
 # Example: "**Important information**"
 #
@@ -33,9 +36,23 @@
 #   cvrender profile.yml resume.html
 #   cvrender profile.yml --theme blue
 #   cvrender profile.yml --css custom.css
+#   cvrender profile.yml --min-scale 80
+#   cvrender profile.yml --pagination
 #
 # ============================================================
 
+# -------------------- Document Configuration --------------------
+#
+# Optional proportional font scaling for HTML and PDF output.
+# Must be a positive, finite number.
+#
+#   1.0   Original font sizes (default)
+#   1.1   Increase font sizes by 10%
+#   0.9   Decrease font sizes by 10%
+#
+# Independent of automatic PDF content fitting.
+
+font_scale: 1.0
 
 # -------------------- Profile --------------------
 #
@@ -76,8 +93,14 @@ profile:
 #   entries      Structured entries with configurable layouts
 #   bullets      An unordered list of items
 #
-# Add another "- sections:" block to create an additional page.
-# Pagination is explicitly defined rather than generated automatically.
+# Add another "- sections:" block to define an additional page.
+#
+# By default, page boundaries are respected and content is scaled
+# when necessary to fit the specified pages.
+#
+# Use --pagination to disregard predefined page boundaries and
+# determine pagination automatically while preserving content order.
+# Automatic PDF pagination does not apply --min-scale.
 
 pages:
 
@@ -87,13 +110,14 @@ pages:
 
       # Paragraph section
       # Use "content" for a summary, introduction or description.
-      # Folded strings (>) allow long text to span multiple YAML lines.
+      #
+      # Folded scalars (>) combine ordinary YAML lines into paragraphs.
+      # Literal scalars (|-) preserve explicit line breaks.
 
       - title: Profile Summary
         type: paragraph
         content: >
-          A brief introduction highlighting your professional
-          background, expertise and interests.
+          Profile summary introduction paragraph
 
 
       # Categorized section

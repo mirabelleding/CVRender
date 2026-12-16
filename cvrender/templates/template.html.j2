@@ -67,7 +67,9 @@
 {% endmacro %}
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"
+      style="--font-scale: {{ content.font_scale }}"
+      {% if pagination %}class="auto-pagination"{% endif %}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

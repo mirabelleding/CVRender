@@ -41,6 +41,7 @@ class Renderer:
         theme: str = "default",
         css: str | Path | None = None,
         min_scale: int = DEFAULT_MIN_SCALE,
+        pagination: bool = False,
     ) -> Path:
         """Render the document to an HTML or PDF file.
 
@@ -56,6 +57,8 @@ class Renderer:
         min_scale : int, default 90
             Minimum permitted PDF content scale, expressed as a percentage
             between 1 and 100.
+        pagination : bool, default False
+            Enable automatic pagination of the rendered PDF
 
         Returns
         -------
@@ -77,12 +80,19 @@ class Renderer:
         if type(min_scale) is not int or not 1 <= min_scale <= 100:
             raise ValueError("min_scale must be an integer between 1 and 100")
 
-        html = self._render_html(theme, css)
+        html = self._render_html(
+            theme, css,
+            pagination=pagination
+        )
 
         if output.suffix.lower() == ".html":
             output.write_text(html, encoding="utf-8")
+
         else:
-            self._render_pdf(html, output, min_scale)
+            self._render_pdf(
+                html, output, min_scale,
+                pagination=pagination,
+            )
 
         return output
 
@@ -130,19 +140,37 @@ class Renderer:
         self,
         theme: str,
         css: str | Path | None,
+        *,
+        pagination: bool = False,
     ) -> str:
         env = Environment(
             loader=PackageLoader("cvrender", "templates"),
             autoescape=True,
             undefined=StrictUndefined,
+            trim_blocks=True,
+            lstrip_blocks=True,
         )
 
-        markdown = MarkdownIt("zero").enable(["emphasis", "link"])
+        markdown = MarkdownIt("zero", {"breaks": True}).enable(
+            ["emphasis", "link", "newline"]
+        )
         env.filters["inline"] = lambda text: Markup(markdown.renderInline(text))
 
+        content = self.document.model_dump(mode="json")
+
+        if pagination:
+            content["pages"] = [{
+                "sections": [
+                    section
+                    for page in content["pages"]
+                    for section in page["sections"]
+                ],
+            }]
+
         return env.get_template("template.html.j2").render(
-            content=self.document.model_dump(mode="json"),
+            content=content,
             stylesheet=self._compose_css(theme, css),
+            pagination=pagination,
         )
 
     def _fit_pages(self, page: Page, min_scale: int) -> None:
@@ -168,6 +196,8 @@ class Renderer:
         html: str,
         output: Path,
         min_scale: int,
+        *,
+        pagination: bool = False,
     ) -> None:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
@@ -178,7 +208,8 @@ class Renderer:
                 page.set_content(html, wait_until="load")
                 page.evaluate("document.fonts.ready")
 
-                self._fit_pages(page, min_scale)
+                if not pagination:
+                    self._fit_pages(page, min_scale)
 
                 pdf = page.pdf(
                     prefer_css_page_size=True,
@@ -189,12 +220,14 @@ class Renderer:
             finally:
                 browser.close()
 
-        expected = len(self.document.pages)
-        actual = len(PdfReader(BytesIO(pdf)).pages)
+        if not pagination:
+            expected = len(self.document.pages)
+            actual = len(PdfReader(BytesIO(pdf)).pages)
 
-        if actual != expected:
-            raise ValueError(
-                f"Expected {expected} PDF pages, but generated {actual}."
-            )
+            if actual != expected:
+                raise ValueError(
+                    f"Expected {expected} PDF pages, "
+                    f"but generated {actual}."
+                )
 
         output.write_bytes(pdf)

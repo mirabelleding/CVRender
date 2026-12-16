@@ -6,7 +6,10 @@ from cvrender import Renderer
 from cvrender.cli import main
 
 
-def test_cli_argument_forwarding(source, tmp_path, monkeypatch):
+@pytest.mark.parametrize("pagination", [False, True])
+def test_cli_argument_forwarding(
+    source, tmp_path, monkeypatch, pagination,
+):
     output = tmp_path / "resume.pdf"
     css = tmp_path / "custom.css"
 
@@ -18,18 +21,19 @@ def test_cli_argument_forwarding(source, tmp_path, monkeypatch):
 
     monkeypatch.setattr(Renderer, "render", mock_render)
 
-    monkeypatch.setattr(
-        sys,
-        "argv",
-        [
-            "cvrender",
-            str(source),
-            str(output),
-            "--theme", "blue",
-            "--css", str(css),
-            "--min-scale", "80",
-        ],
-    )
+    argv = [
+        "cvrender",
+        str(source),
+        str(output),
+        "--theme", "blue",
+        "--css", str(css),
+        "--min-scale", "80",
+    ]
+
+    if pagination:
+        argv.append("--pagination")
+
+    monkeypatch.setattr(sys, "argv", argv)
 
     main()
 
@@ -38,6 +42,7 @@ def test_cli_argument_forwarding(source, tmp_path, monkeypatch):
         "theme": "blue",
         "css": css,
         "min_scale": 80,
+        "pagination": pagination,
     }
 
 

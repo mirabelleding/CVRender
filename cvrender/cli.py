@@ -62,6 +62,12 @@ def main() -> None:
         help="Minimum permitted PDF content scale in percent",
     )
 
+    parser.add_argument(
+        "--pagination",
+        action="store_true",
+        help="Automatically determine page boundaries",
+    )
+
     args = parser.parse_args(argv)
 
     try:
@@ -70,6 +76,7 @@ def main() -> None:
             theme=args.theme,
             css=args.css,
             min_scale=args.min_scale,
+            pagination=args.pagination,
         )
 
     except (

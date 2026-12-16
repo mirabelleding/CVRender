@@ -89,9 +89,17 @@ def test_example_document(tmp_path):
         / "profile.yml"
     )
 
-    output = Renderer(source)(tmp_path / "example.pdf")
+    output = Renderer(source)(
+        tmp_path / "example.pdf",
+        pagination=True,
+    )
 
-    assert len(PdfReader(output).pages) == 2
+    pdf = PdfReader(output)
+    text = "\n".join(page.extract_text() for page in pdf.pages)
+
+    assert len(pdf.pages) >= 1
+    assert "MI77-LAB" in text
+    assert "about this document" in text.casefold()
 
 
 def test_pdf_page_count_mismatch(renderer, tmp_path, monkeypatch):
@@ -109,3 +117,99 @@ def test_pdf_page_count_mismatch(renderer, tmp_path, monkeypatch):
         renderer(output)
 
     assert not output.exists()
+
+
+def test_pagination_consolidates_pages(document_data, tmp_path):
+    document_data["pages"] = [
+        {
+            "sections": [{
+                "title": "First Section",
+                "type": "paragraph",
+                "content": "First content.",
+            }],
+        },
+        {
+            "sections": [{
+                "title": "Second Section",
+                "type": "paragraph",
+                "content": "Second content.",
+            }],
+        },
+    ]
+
+    source = tmp_path / "profile.yml"
+    YAML().dump(document_data, source)
+
+    renderer = Renderer(source)
+    manual = renderer(tmp_path / "manual.pdf")
+    automatic = renderer(
+        tmp_path / "automatic.pdf",
+        pagination=True,
+    )
+
+    assert len(PdfReader(manual).pages) == 2
+
+    pdf = PdfReader(automatic)
+    assert len(pdf.pages) == 1
+
+    text = pdf.pages[0].extract_text()
+
+    assert text.count("MI77-LAB") == 1
+    assert text.index("First content.") < text.index("Second content.")
+
+
+def test_pagination_expands_pages(document_data, tmp_path):
+    names = [f"Repository {i:02d}" for i in range(12)]
+
+    document_data["pages"] = [{
+        "sections": [{
+            "title": "Repositories",
+            "type": "entries",
+            "layout": "inline",
+            "items": [{"name": name} for name in names],
+        }],
+    }]
+
+    source = tmp_path / "profile.yml"
+    YAML().dump(document_data, source)
+
+    css = tmp_path / "pagination.css"
+    css.write_text(
+        ".entry { min-height: 1.5in; }",
+        encoding="utf-8",
+    )
+
+    renderer = Renderer(source)
+
+    with pytest.raises(ValueError, match="Content does not fit"):
+        renderer(
+            tmp_path / "manual.pdf",
+            css=css,
+            min_scale=100,
+        )
+
+    output = renderer(
+        tmp_path / "automatic.pdf",
+        css=css,
+        pagination=True,
+        min_scale=100,
+    )
+
+    pdf = PdfReader(output)
+    text = "\n".join(page.extract_text() for page in pdf.pages)
+
+    assert len(pdf.pages) > 1
+    assert text.count("MI77-LAB") == 1
+    assert text.upper().count("REPOSITORIES") == 1
+    assert all(text.count(name) == 1 for name in names)
+    assert [text.index(name) for name in names] == sorted(
+        text.index(name) for name in names
+    )
+
+    for page in pdf.pages:
+        assert float(page.mediabox.width) == pytest.approx(
+            612, abs=1,
+        )
+        assert float(page.mediabox.height) == pytest.approx(
+            792, abs=1,
+        )

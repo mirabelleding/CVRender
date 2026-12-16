@@ -10,8 +10,10 @@
 &nbsp;
 [![Coverage](https://img.shields.io/badge/Coverage-%E2%89%A595%25-green?style=flat-square)](pyproject.toml)
 
-A declarative CV renderer for generating HTML and PDF documents from structured YAML specifications, with configurable layouts, interchangeable themes, inline Markdown and custom CSS styling.
-
+A declarative CV renderer for generating HTML and PDF documents
+from structured YAML specifications, with configurable layouts,
+automatic pagination, font scaling, interchangeable themes,
+inline Markdown and custom CSS styling.
 ## Installation
 
 
@@ -51,7 +53,59 @@ cvrender profile.yml --css custom.css           # custom CSS
 cvrender profile.yml --theme blue \
     --css custom.css                            # layer Custom CSS over built-in theme
 cvrender profile.yml --min-scale 80             # minimum page scaling (%) for PDF output; default: 90
+cvrender profile.yml --pagination            # automatic pagination
 ```
+
+### Pagination
+
+Page boundaries are defined explicitly under `pages` in the YAML
+specification by default. The renderer applies uniform content
+scaling when necessary to fit the specified pages.
+
+The `--pagination` flag disregards predefined page boundaries
+and delegates pagination to the rendering engine, preserving
+section and entry order.
+
+- PDF: automatic page breaks according to rendered content dimensions.
+- HTML: continuous document layout.
+
+Automatic pagination preserves the requested font scale without
+applying automatic content fitting (`--min-scale`).
+
+## Document Configuration
+
+### Font Scaling
+
+Typography can be scaled proportionally through the optional
+document-level `font_scale` parameter:
+
+```yaml
+font_scale: 1.05
+
+profile:
+  name: Name
+```
+
+The default ratio is `1.0`. Font scaling applies to both HTML
+and PDF output independently of the automatic PDF content-fitting
+mechanism.
+
+### Multiline Content
+
+Literal YAML block scalars (`|` and `|-`) preserve line breaks
+within Markdown-enabled fields.
+
+```yaml
+- title: Introduction
+  type: paragraph
+  content: |-
+    *First line.*
+
+    Second line, separated by a blank line.
+```
+
+Folded scalars (`>` and `>-`) remain suitable for long paragraphs
+without explicit line breaks.
 
 ## Examples
 

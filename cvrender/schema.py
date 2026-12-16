@@ -80,5 +80,11 @@ class Page(Schema):
 
 
 class Document(Schema):
+    font_scale: float = Field(
+        default=1.0,
+        gt=0,
+        strict=True,
+        allow_inf_nan=False,
+    )
     profile: Profile
     pages: list[Page] = Field(min_length=1)

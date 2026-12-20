@@ -1,4 +1,4 @@
-/* The MI77 palette, with html in dark background and printed PDF in light background */
+/* MI77 palette: dark HTML and light PDF */
 
 :root {
     --ink: #29272e;
@@ -10,6 +10,8 @@
     --paper: #ffffff;
     --name: #3c2750;
     --timeline-rule: #a8a0ce;
+    --entry-link: #a04d70;
+    --emphasis-strong: var(--ink);
 }
 
 @media screen {
@@ -26,5 +28,19 @@
         --canvas: #121212;
         --shadow: #00000033;
         --timeline-rule: var(--rule);
+        --entry-link: #d6a0ba;
+        --emphasis-strong: var(--ink);
     }
+}
+
+strong {
+    color: var(--emphasis-strong);
+}
+
+em {
+    color: var(--muted);
+}
+
+.entry-link-label {
+    color: var(--entry-link);
 }

@@ -107,12 +107,31 @@ h3 a:visited {
     text-decoration: none;
 }
 
+.entry-link-label {
+    text-decoration: underline dotted;
+    text-decoration-color: var(--muted);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.external-link-icon {
+    width: .72em;
+    height: .72em;
+    margin-left: .25em;
+    vertical-align: .1em;
+    color: var(--muted);
+}
+
 section {
     margin-top: 12px;
 }
 
 .page-content>section:first-child {
     margin-top: 0;
+}
+
+section + section {
+    margin-top: 24px;
 }
 
 section>.section-intro {
@@ -334,6 +353,9 @@ p {
 
     section {
         margin-top: 10px;
+    }
+    section + section {
+        margin-top: 20px;
     }
 
     header {

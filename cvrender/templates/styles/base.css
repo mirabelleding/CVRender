@@ -321,6 +321,7 @@ p {
 @page {
     size: var(--page-width) var(--page-height);
     margin: 0;
+    background: var(--paper);
 }
 
 @media print {
@@ -331,7 +332,7 @@ p {
     }
 
     body {
-        background: white;
+        background: var(--paper);
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }

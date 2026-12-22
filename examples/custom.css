@@ -1,37 +1,56 @@
 /* An example of custom CSS for CVRender */
 
 :root {
-    --paper: #fffafc;
-    --ink: #382d42;
-    --name: #b65d80;
-    --accent: #7868a6;
-    --muted: #847587;
-    --rule: #e8c9d6;
-    --timeline-rule: #cba1b6;
+    --paper: #1a1a1a;
+    --canvas: #181818;
+    --ink: #dedede;
+    --name: #F0A6CA;
+    --accent: #a590e9;
+    --accent-secondary: #c7aee0;
+    --accent-soft: #38303d;
+    --muted: #a3a3a3;
+    --rule: #414141;
+    --timeline-rule: #626262;
+    --entry-link: #d596b5;
+    --emphasis-strong: #e197bb;
+    --shadow: #00000040;
 }
 
 h1 {
-    color: #b65d80;
     letter-spacing: 0.05em;
 }
 
-h2 {
-    color: #7868a6;
-    border-bottom: 1px solid #e8c9d6;
-}
-
-strong {
-    color: #a04d70;
+strong,
+.section--categorized strong {
+    color: var(--emphasis-strong);
 }
 
 em {
-    color: #7868a6;
+    color: #b8add6;
 }
 
-a {
-    color: #397b80;
+a,
+.contact a,
+.entry-link-label {
+    color: var(--entry-link);
 }
 
-li::marker {
-    color: #b65d80;
+.bullets li::marker {
+    color: var(--name);
+}
+
+
+html,
+body,
+.page {
+    background-color: var(--paper) !important;
+    color: var(--ink);
+}
+
+@media print {
+    html,
+    body,
+    .page {
+        print-color-adjust: exact;
+    }
 }

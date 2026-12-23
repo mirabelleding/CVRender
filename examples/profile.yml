@@ -12,7 +12,6 @@ profile:
   email: admin@mi77.lab
   phone: "+7 777 777 7777"
   links:
-    LinkedIn: https://www.linkedin.com/
     GitHub: https://github.com/mirabelleding
 
 pages:
@@ -67,9 +66,10 @@ pages:
             highlights:
               - >-
                 Maintain a collection of open-source projects available
-                on [GitHub](https://github.com/mirabelleding).
+                on [GitHub.](https://github.com/mirabelleding)
               - Experiment with ideas, inspirations and occasionally magic.
-              - Build interesting software.
+              - >-
+                [*Build interesting software.*](https://github.com/mirabelleding)
 
           - name: Some Organization
             location: Some City, State
@@ -85,8 +85,8 @@ pages:
 
             highlights:
               - >-
-                **Demonstration of timeline-based rendering
-                for multiple roles within a single organization.**
+                Demonstration of timeline-based rendering
+                for multiple roles within a single organization.
               - >-
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                 sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -95,7 +95,6 @@ pages:
       - title: Repositories
         type: entries
         layout: inline
-        intro: "*Computation, and the art of composition.*"
         items:
           - name: Aptivi-Laboratoire
             subtitle: Agentic Automation

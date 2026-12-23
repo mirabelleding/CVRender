@@ -29,6 +29,11 @@ em {
     color: #b8add6;
 }
 
+a em,
+em a {
+    color: var(--entry-link);
+}
+
 a,
 .contact a,
 .entry-link-label {

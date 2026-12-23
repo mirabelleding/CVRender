@@ -334,6 +334,7 @@ p {
 @page {
     size: var(--page-width) var(--page-height);
     margin: 0;
+    background: var(--paper);
 }
 
 @media print {
@@ -344,7 +345,7 @@ p {
     }
 
     body {
-        background: white;
+        background: var(--paper);
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
@@ -441,7 +442,7 @@ p {
     --timeline-rule: #aaaaaa;
 }
 
-/* The MI77 palette, with html in dark background and printed PDF in light background */
+/* MI77 palette: dark HTML and light PDF */
 
 :root {
     --ink: #29272e;
@@ -453,6 +454,8 @@ p {
     --paper: #ffffff;
     --name: #3c2750;
     --timeline-rule: #a8a0ce;
+    --entry-link: #a04d70;
+    --emphasis-strong: var(--ink);
 }
 
 @media screen {
@@ -469,9 +472,22 @@ p {
         --canvas: #121212;
         --shadow: #00000033;
         --timeline-rule: var(--rule);
+        --entry-link: #d6a0ba;
+        --emphasis-strong: var(--ink);
     }
 }
-</style>
+
+strong {
+    color: var(--emphasis-strong);
+}
+
+em {
+    color: var(--muted);
+}
+
+.entry-link-label {
+    color: var(--entry-link);
+}</style>
 </head>
 <body>
     <main>
@@ -480,8 +496,7 @@ p {
                         <header>
                             <h1>MI77-LAB</h1>
                                 <div class="contact">
-<span>CyberRealm, Any</span><span><a href="mailto:admin@mi77.lab">admin@mi77.lab</a></span><span><a href="tel:+77777777777">+7 777 777 7777</a></span>                                        <a href="https://www.linkedin.com/">LinkedIn</a>
-                                        <a href="https://github.com/mirabelleding">GitHub</a>
+<span>CyberRealm, Any</span><span><a href="mailto:admin@mi77.lab">admin@mi77.lab</a></span><span><a href="tel:+77777777777">+7 777 777 7777</a></span>                                        <a href="https://github.com/mirabelleding">GitHub</a>
                                 </div>
                         </header>
                         <section class="section--paragraph">
@@ -507,7 +522,7 @@ Abstraction · Composition · Implementation · Optimization · Architecture</p>
                     <span class="role">C-Inspiration-O</span>
 <span class="date">Always – Present</span>                </div>
     <ul class="bullets">
-<li>Maintain a collection of open-source projects available on <a href="https://github.com/mirabelleding">GitHub</a>.</li><li>Experiment with ideas, inspirations and occasionally magic.</li><li>Build interesting software.</li>    </ul>
+<li>Maintain a collection of open-source projects available on <a href="https://github.com/mirabelleding">GitHub.</a></li><li>Experiment with ideas, inspirations and occasionally magic.</li><li><a href="https://github.com/mirabelleding"><em>Build interesting software.</em></a></li>    </ul>
     </div>
 
                                         <div class="entry entry--two_row">
@@ -535,13 +550,12 @@ Abstraction · Composition · Implementation · Optimization · Architecture</p>
             </li>
     </ol>
     <ul class="bullets">
-<li><strong>Demonstration of timeline-based rendering for multiple roles within a single organization.</strong></li><li>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. <em>Hopefully not a boring job.</em></li>    </ul>
+<li>Demonstration of timeline-based rendering for multiple roles within a single organization.</li><li>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. <em>Hopefully not a boring job.</em></li>    </ul>
     </div>
 
                         </section>
                         <section class="section--entries">
                             <h2>Repositories</h2>
-                                <p class="section-intro"><em>Computation, and the art of composition.</em></p>
                                         <div class="entry entry--inline">
             <div class="entry-head">
                 <h3><a href="https://github.com/mirabelleding/Aptivi-Laboratoire">
